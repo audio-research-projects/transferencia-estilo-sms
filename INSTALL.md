@@ -1,8 +1,9 @@
 # Dependencias
 
-Python 3 y Jupyter Notebook
-
-Python version >=3.1
+Python 3.8–3.11 de 64 bits y Jupyter Notebook. Se recomienda Python 3.11.
+TensorFlow 2.12.1 no ofrece paquetes para Python 3.12 o superior ni para
+macOS con Apple Silicon; estas instrucciones requieren Linux, Windows o
+macOS con procesador Intel compatibles con esa versión.
 
 Linux:
 
@@ -10,8 +11,7 @@ Linux:
 
 Mac:
 
-    $ brew install python3
-    $ pip3 install jupyter
+    $ brew install python@3.11
 
 Backend para librosa: ffmpeg u otro
 
@@ -19,41 +19,36 @@ Windows:
     Procedimiento similar
 
 
-## Depencias generales
+## Dependencias generales
 
-    $ pip install -r requirements.txt
+Crear un entorno con una de las versiones de Python indicadas (en Windows,
+usar `py -3.11` y activar con `.venv\Scripts\activate`):
 
-o
+    $ python3.11 -m venv .venv
+    $ source .venv/bin/activate
+    $ python -m pip install --upgrade pip
+    $ python -m pip install -r requirements.txt jupyter
 
-    $ pip3 install numpy librosa matplotlib
+`requirements.txt` contiene únicamente dependencias instalables con pip.
+Las dependencias del sistema y la compilación de SMS Tools se describen abajo.
 
-Librosa (v0.6.1): Para manejar lectura/escritura de audio y STFT (https://github.com/librosa/librosa) 
+Librosa: Para manejar lectura/escritura de audio y STFT (https://github.com/librosa/librosa)
 Numpy: manejo de matrices, plot, etc.
 Jupyter Notebook: https://jupyter.org/install
 
 
-Nota: Si en Mac OsX hay problemas para instalar librosa (en realidad la dependencia sk-learn). Probar con python versión 3.6 (en lugar de 3.7 o superior). sudo port install python36
+## TensorFlow
 
-## (old version) Tensorflow (1.9 or nightly version)
+Se fija TensorFlow 2.12.1 para corregir las 47 alertas de Dependabot existentes,
+incluida [CVE-2023-33976](https://github.com/advisories/GHSA-gjh7-xx4r-x345),
+que requiere como mínimo esta versión. También conserva Keras 2, utilizado
+por `CNN-Style-Transfer-Demo-TFv2.ipynb` para construir grafos y calcular gradientes.
 
-Versión 1.9.0:
-
-    $ sudo pip3 install tensorflow==1.9.0
-
-
-O última version (compilada por la noche)
-
-    $ sudo pip3 install tf-nightly
+Las notebooks de `TF1-oldversion/` son material histórico y requieren una
+migración para ejecutarse con TensorFlow 2. El Dockerfile basado en Ubuntu 19.04
+también es histórico: su Python 3.7 no permite instalar estas dependencias.
 
 
-Si hay problemas con pip en Mac OsX:
-
-    $ python3 -m pip install --upgrade https://storage.googleapis.com/tensorflow/mac/cpu/tensorflow-0.12.0-py3-none-any.whl
-
-### Optimización
-
-Compilar con los flags disponibles en el CPU o soporte para GPU (si se cuenta con una placa CUDA compatible)
-    
 ## SMS Tools lite
 
 Librería para realizar la transformación SMS (Spectral Modelling Synthesis) que separa en sinusoides y residuo.
@@ -107,8 +102,8 @@ Get pip:
 
 Virtualenv:
 
-    sudo python3.6 -m pip install virtualenv
-    virtualenv style-transfer --python=python3.6
+    python3.11 -m pip install virtualenv
+    virtualenv style-transfer --python=python3.11
     
     source ./style-transfer/bin/activate
 
